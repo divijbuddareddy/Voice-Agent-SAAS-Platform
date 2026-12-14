@@ -177,4 +177,4 @@ USER dograh
 EXPOSE 8000
 
 # Run the FastAPI app with uvicorn
-CMD ["./scripts/start_services_docker.sh"]
+CMD ["./scripts/run_web.sh"]

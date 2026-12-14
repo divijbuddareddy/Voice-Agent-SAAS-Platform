@@ -8,7 +8,8 @@ if [[ -f "$ENV_FILE" ]]; then
   set -a && . "$ENV_FILE" && set +a
 fi
 
-PORT="${WEB_PORT:-8000}"
+LISTEN_PORT="${PORT:-${WEB_PORT:-8000}}"
 
 cd "$BASE_DIR"
-exec uvicorn api.app:app --host 0.0.0.0 --port "$PORT" --workers 1
+alembic -c "$BASE_DIR/api/alembic.ini" upgrade head
+exec uvicorn api.app:app --host 0.0.0.0 --port "$LISTEN_PORT" --workers 1
