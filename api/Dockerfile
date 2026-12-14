@@ -176,5 +176,5 @@ USER dograh
 # Expose the port FastAPI will run on
 EXPOSE 8000
 
-# Run the FastAPI app with uvicorn
-CMD ["./scripts/run_web.sh"]
+# Run Alembic migrations and start the FastAPI app with uvicorn
+CMD ["sh", "-c", "alembic -c api/alembic.ini upgrade head && exec uvicorn api.app:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1"]
